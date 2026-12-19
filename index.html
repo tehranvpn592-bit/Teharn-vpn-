@@ -3,193 +3,691 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080b12">
-<title>TEHRAN VPN</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07090e">
+<title>TEHRAN VPN | Beyond Connection</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap');
+:root{
+ --bg:#07090e;
+ --panel:#10141c;
+ --silver:#dce5f1;
+ --muted:#8994a5;
+ --blue:#6baaff;
+ --line:rgba(210,225,245,.13);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Vazirmatn,sans-serif;background:#080b12;color:#fff}
+html{scroll-behavior:smooth}
+body{
+ background:var(--bg);
+ color:white;
+ font-family:Vazirmatn,sans-serif;
+ overflow-x:hidden;
+}
 a{text-decoration:none;color:inherit}
-.container{width:90%;max-width:1050px;margin:auto}
-header{position:sticky;top:0;background:#080b12eF;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff15;z-index:5}
-nav{height:72px;display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:20px;font-weight:900;letter-spacing:1px}
-.logo span{color:#72b4ff}
-nav a{font-size:12px;color:#aab6c7;margin-right:15px}
-.hero{text-align:center;padding:85px 0 75px}
-.orb{width:135px;height:135px;margin:0 auto 35px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#8bb8ec 15%,#24517e 50%,#05080e 75%);box-shadow:0 0 65px #3189ff55;animation:float 4s infinite ease-in-out}
-@keyframes float{50%{transform:translateY(-12px)}}
-.tag{display:inline-block;border:1px solid #5799d766;color:#91c4ff;padding:7px 17px;border-radius:30px;font-size:11px}
-h1{font-size:clamp(38px,7vw,68px);margin:18px 0;background:linear-gradient(100deg,#fff,#75b5ff);color:transparent;background-clip:text}
-.hero p{color:#929eae;font-size:14px;line-height:2.2;max-width:520px;margin:0 auto 25px}
-.btn{display:inline-block;background:linear-gradient(120deg,#dcecff,#75adf0);color:#07111d;padding:13px 25px;border-radius:12px;font-weight:800;font-size:13px}
-section{padding:55px 0}
-.heading{text-align:center;font-size:27px;font-weight:900}
-.sub{text-align:center;color:#8997aa;font-size:12px;margin:12px 0 30px}
-.features,.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.feature,.price-card{background:linear-gradient(145deg,#151f2d,#0d131d);border:1px solid #ffffff12;border-radius:18px;padding:24px;text-align:center}
-.feature .emoji{font-size:28px;margin-bottom:12px}
-.feature h3{font-size:14px;margin-bottom:9px}
-.feature p{font-size:12px;color:#91a0b3;line-height:2}
-.price-card{position:relative;transition:.25s}
-.price-card:hover{transform:translateY(-5px);border-color:#6caeff}
-.price-card.popular{border-color:#69aaff;background:linear-gradient(145deg,#172d47,#101722)}
-.popular-label{font-size:10px;background:#75b5ff;color:#08111e;padding:5px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
-.package{font-size:12px;color:#8ebdf1}
-.volume{font-size:37px;font-weight:900;margin:10px 0}
-.duration{font-size:12px;color:#94a2b5}
-.price{font-size:19px;font-weight:900;margin:18px 0}
-.price small{font-size:11px;color:#9aa6b6}
-.order{display:block;width:100%;border:0;background:#23466b;color:white;border-radius:10px;padding:13px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer}
-.order:hover{background:#70aff5;color:#07111e}
-.irspeedy{background:linear-gradient(120deg,#142c47,#101722);border:1px solid #ffffff18;border-radius:20px;text-align:center;padding:35px 20px}
-.irspeedy p{color:#9aa8ba;font-size:13px;line-height:2;margin:15px auto 22px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
-.step{background:#111a27;border:1px solid #ffffff12;border-radius:15px;padding:22px;text-align:center}
-.step b{display:block;color:#78b6ff;font-size:25px;margin-bottom:8px}
-.step p{font-size:12px;color:#a0adbd;line-height:2}
-details{background:#111a27;border:1px solid #ffffff12;border-radius:12px;padding:17px;margin:10px auto;max-width:700px}
-summary{font-size:13px;font-weight:700;cursor:pointer}
-details p{font-size:12px;color:#9aa8ba;margin-top:12px;line-height:2}
-footer{border-top:1px solid #ffffff15;text-align:center;padding:35px;color:#8997aa;font-size:12px;line-height:2.5}
-.float{position:fixed;bottom:18px;left:18px;background:#218bd0;padding:13px 18px;border-radius:30px;font-size:12px;font-weight:800;z-index:8}
-@media(max-width:700px){.features,.prices,.steps{grid-template-columns:1fr}.hero{padding-top:65px}nav a{margin-right:8px;font-size:10px}.volume{font-size:34px}}
+button{font-family:inherit}
+.container{width:90%;max-width:1200px;margin:auto}
+
+/* BACKGROUND */
+.background{
+ position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(ellipse at 75% 20%,rgba(45,110,190,.13),transparent 35%),
+ radial-gradient(ellipse at 10% 80%,rgba(170,190,220,.08),transparent 35%),
+ #07090e;
+}
+#particles{
+ position:fixed;inset:0;width:100%;height:100%;
+ z-index:-1;pointer-events:none;
+}
+
+/* NAVIGATION */
+nav{
+ position:fixed;top:15px;left:0;width:100%;
+ z-index:100;padding:0 5%;
+}
+.nav{
+ max-width:1200px;margin:auto;
+ height:68px;padding:0 22px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ border:1px solid var(--line);
+ border-radius:16px;
+ background:rgba(13,16,23,.78);
+ backdrop-filter:blur(22px);
+}
+.logo{
+ direction:ltr;display:flex;align-items:center;gap:10px;
+ font-size:17px;font-weight:900;letter-spacing:1px;
+}
+.logo-icon{
+ width:37px;height:37px;border-radius:11px;
+ display:grid;place-items:center;
+ color:#101722;font-weight:900;
+ background:linear-gradient(135deg,#fff,#8193aa);
+ box-shadow:0 0 25px #8ea9c733;
+}
+.logo span{color:#8ea9c5}
+.navlinks{display:flex;gap:28px;font-size:12px;color:#aab5c5}
+.navlinks a:hover{color:white}
+.nav-action{
+ border:1px solid #8495aa;border-radius:9px;
+ padding:10px 16px;font-size:11px;
+}
+.menu{
+ display:none;background:none;border:0;
+ color:white;font-size:25px;cursor:pointer;
+}
+
+/* HERO */
+.hero{
+ min-height:850px;display:flex;align-items:center;
+ position:relative;padding-top:90px;
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;grid-template-columns:1.1fr .9fr;
+ align-items:center;gap:25px;
+}
+.hero-text{position:relative;z-index:2}
+.tag{
+ direction:ltr;display:inline-flex;align-items:center;gap:9px;
+ border:1px solid var(--line);border-radius:30px;
+ padding:9px 14px;color:#aebed1;font-size:10px;
+ letter-spacing:2px;background:#ffffff08;
+}
+.tag i{
+ width:7px;height:7px;border-radius:50%;
+ background:#76baff;box-shadow:0 0 12px #76baff;
+}
+h1{
+ direction:ltr;text-align:right;
+ font-size:clamp(55px,8vw,105px);
+ line-height:1.05;font-weight:900;
+ letter-spacing:-5px;margin:30px 0 20px;
+}
+h1 span{
+ background:linear-gradient(130deg,#fff 5%,#8599b3 50%,#dfeaff);
+ -webkit-background-clip:text;color:transparent;
+}
+.hero-description{
+ color:#929eae;font-size:13px;
+ line-height:2.5;max-width:490px;
+}
+.actions{display:flex;gap:13px;margin-top:30px;flex-wrap:wrap}
+.primary,.secondary{
+ padding:14px 23px;border-radius:10px;
+ font-size:12px;font-weight:700;
+ transition:.3s;display:inline-block;
+}
+.primary{
+ background:linear-gradient(130deg,#f5f7fa,#8da0b7);
+ color:#101722;
+ box-shadow:0 5px 30px #a5c8ef1a;
+}
+.primary:hover{transform:translateY(-4px);box-shadow:0 10px 35px #8db8ee44}
+.secondary{border:1px solid var(--line);color:#dce5f1}
+.secondary:hover{background:#ffffff12}
+.hero-note{margin-top:40px;color:#677589;font-size:10px}
+
+/* CHROME ORB */
+.visual{
+ display:grid;place-items:center;
+ min-height:480px;position:relative;
+}
+.orb{
+ width:min(350px,70vw);aspect-ratio:1;
+ border-radius:50%;position:relative;
+ background:
+ radial-gradient(circle at 32% 24%,#fff 0%,#d6e0ec 5%,#66788d 15%,#141d2b 30%,#aebdce 43%,#202a38 56%,#070b12 72%);
+ box-shadow:
+ inset -30px -35px 60px #000,
+ inset 15px 10px 40px #ffffff66,
+ 0 0 65px #6b9fd533,
+ 0 0 130px #4788cb20;
+ animation:float 6s ease-in-out infinite;
+}
+.orb:before{
+ content:"";position:absolute;inset:13%;
+ border:1px solid #ffffff55;border-radius:50%;
+ transform:rotateX(65deg) rotateZ(-25deg);
+ box-shadow:0 0 35px #9fc8f855;
+}
+.orb:after{
+ content:"";position:absolute;inset:-12%;
+ border:1px solid #8db6e566;border-radius:50%;
+ transform:rotateX(72deg) rotateZ(25deg);
+}
+.orb-ring{
+ position:absolute;width:125%;height:40%;
+ border:1px solid #9ebee755;border-radius:50%;
+ transform:rotate(-27deg);
+ animation:spin 15s linear infinite;
+}
+.orb-label{
+ position:absolute;bottom:25px;direction:ltr;
+ letter-spacing:5px;font-size:10px;color:#899bb2;
+}
+@keyframes float{50%{transform:translateY(-18px) rotate(5deg)}}
+@keyframes spin{to{transform:rotate(333deg)}}
+
+/* TICKER */
+.ticker{
+ border-top:1px solid var(--line);
+ border-bottom:1px solid var(--line);
+ padding:20px 0;overflow:hidden;
+ background:#ffffff04;
+}
+.ticker-inner{
+ display:flex;justify-content:space-around;
+ gap:30px;white-space:nowrap;
+ color:#8494aa;font-size:11px;
+ letter-spacing:2px;direction:ltr;
+}
+
+/* SECTION */
+section{padding:105px 0}
+.section-top{text-align:center;margin-bottom:48px}
+.kicker{
+ color:#7fa8d5;font-size:10px;
+ direction:ltr;letter-spacing:4px;
+}
+.section-top h2{font-size:30px;margin:14px 0}
+.section-top p{font-size:12px;color:var(--muted);line-height:2}
+
+/* FEATURE CARDS */
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:17px;
+}
+.feature{
+ padding:30px 25px;border:1px solid var(--line);
+ background:linear-gradient(145deg,#161c27,#0b0e14);
+ border-radius:17px;transition:.35s;
+}
+.feature:hover{
+ transform:translateY(-8px);
+ border-color:#7096c2;
+ box-shadow:0 15px 50px #5599e012;
+}
+.feature-icon{
+ font-size:25px;color:#c8d9ef;
+ width:50px;height:50px;display:grid;
+ place-items:center;border-radius:14px;
+ background:linear-gradient(140deg,#384b63,#121925);
+ margin-bottom:22px;
+}
+.feature h3{font-size:15px;margin-bottom:12px}
+.feature p{font-size:11px;color:#909cac;line-height:2.3}
+
+/* PRICES */
+.pricing{
+ background:linear-gradient(180deg,transparent,#11172155,transparent);
+}
+.prices{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.price{
+ position:relative;overflow:hidden;
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#161d28,#0c1018);
+ border-radius:18px;padding:27px;
+ transition:.4s;
+}
+.price:hover{
+ transform:translateY(-9px) scale(1.015);
+ border-color:#92b7e1;
+ box-shadow:0 15px 45px #6da5df17;
+}
+.price.featured{
+ background:linear-gradient(145deg,#263449,#111722);
+ border-color:#769ac4;
+}
+.price.featured:after{
+ content:"";position:absolute;
+ width:160px;height:160px;top:-90px;left:-70px;
+ background:#8db9ef20;filter:blur(30px);
+}
+.recommended{
+ display:inline-block;background:#cbd9e9;
+ color:#101722;padding:5px 10px;
+ border-radius:5px;font-size:9px;font-weight:800;
+ margin-bottom:16px;
+}
+.plan{font-size:12px;color:#9cb4d0;direction:ltr}
+.volume{
+ direction:ltr;text-align:right;
+ font-size:45px;font-weight:900;margin:13px 0 3px;
+ background:linear-gradient(120deg,#fff,#839bb9);
+ -webkit-background-clip:text;color:transparent;
+}
+.volume small{font-size:16px}
+.duration{font-size:11px;color:#8997a9;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.cost{margin:22px 0}
+.cost strong{font-size:24px}
+.cost small{color:#9caabc;font-size:10px}
+.order{
+ display:block;text-align:center;
+ border:1px solid #71849e;border-radius:9px;
+ padding:12px;font-size:11px;transition:.3s;
+}
+.order:hover{background:#dce5f1;color:#101722}
+
+/* IRSPEEDY */
+.special{
+ position:relative;overflow:hidden;
+ border:1px solid #6c829d66;
+ border-radius:22px;padding:45px;
+ background:
+ radial-gradient(ellipse at 85% 20%,#769dc42c,transparent 50%),
+ linear-gradient(120deg,#182333,#0c111a);
+}
+.special-content{position:relative;z-index:2}
+.special h2{
+ direction:ltr;font-size:45px;letter-spacing:2px;
+ background:linear-gradient(120deg,#fff,#8399b6);
+ -webkit-background-clip:text;color:transparent;
+ margin:15px 0;
+}
+.special p{color:#a1adbc;font-size:12px;line-height:2.5;margin-bottom:25px}
+.special:after{
+ content:"IR";position:absolute;
+ left:25px;bottom:-95px;
+ font-size:220px;font-weight:900;
+ color:#ffffff07;direction:ltr;
+}
+
+/* STEPS */
+.steps{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.step{
+ padding:25px;border-right:1px solid #8499b955;
+}
+.step-number{font-size:30px;color:#8aaaca;direction:ltr}
+.step h3{font-size:14px;margin:10px 0}
+.step p{font-size:11px;color:#929eae;line-height:2.2}
+
+/* FAQ */
+.faq{max-width:750px;margin:auto}
+details{
+ background:#111720;border:1px solid var(--line);
+ padding:19px 22px;border-radius:12px;margin-bottom:12px;
+}
+summary{cursor:pointer;font-size:12px;font-weight:600}
+details p{font-size:11px;color:#9aa8b8;line-height:2.4;padding-top:15px}
+
+/* FOOTER */
+footer{
+ padding:45px 0;border-top:1px solid var(--line);
+ background:#080a0f;
+}
+.footer{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:25px;flex-wrap:wrap;
+}
+.footer p{color:#718093;font-size:10px;line-height:2.4;margin-top:13px}
+.footer-links{display:flex;gap:12px}
+.footer-links a{
+ border:1px solid var(--line);padding:11px 15px;
+ border-radius:9px;font-size:11px;
+}
+
+/* FLOATING */
+.float{
+ position:fixed;bottom:20px;left:18px;z-index:100;
+ background:linear-gradient(120deg,#dce7f4,#8ba5c1);
+ color:#0c1420;padding:13px 18px;
+ border-radius:30px;font-size:11px;font-weight:800;
+ box-shadow:0 5px 25px #8db6e533;
+}
+
+/* REVEAL */
+.reveal{
+ opacity:0;transform:translateY(25px);
+ transition:.8s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:760px){
+ nav{top:8px;padding:0 3%}
+ .nav{height:60px;padding:0 13px}
+ .navlinks{
+  display:none;position:absolute;top:68px;
+  right:3%;left:3%;padding:20px;
+  flex-direction:column;gap:20px;
+  background:#111722;border:1px solid var(--line);
+  border-radius:14px;
+ }
+ .navlinks.open{display:flex}
+ .nav-action{display:none}
+ .menu{display:block}
+ .hero{min-height:auto;padding:135px 0 60px}
+ .hero-grid{grid-template-columns:1fr;gap:0}
+ .hero-text{text-align:center}
+ .hero-description{margin:auto}
+ h1{text-align:center;font-size:66px;letter-spacing:-3px}
+ .actions{justify-content:center}
+ .hero-note{text-align:center}
+ .visual{min-height:350px;grid-row:2}
+ .orb{width:235px}
+ .ticker-inner{justify-content:flex-start;gap:45px}
+ section{padding:75px 0}
+ .section-top h2{font-size:25px}
+ .features,.prices,.steps{grid-template-columns:1fr}
+ .special{padding:30px 23px}
+ .special h2{font-size:35px}
+ .footer{flex-direction:column;align-items:flex-start}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important}
+ .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
-<body>
 
-<header>
-<div class="container">
+<body>
+<div class="background"></div>
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
 <nav>
-<div class="logo">TEHRAN <span>VPN</span></div>
-<div>
-<a href="#features">ویژگی‌ها</a>
-<a href="#pricing">تعرفه‌ها</a>
-<a href="#contact">ارتباط</a>
-</div>
+ <div class="nav">
+  <a href="#" class="logo">
+   <div class="logo-icon">T</div>
+   TEHRAN <span>VPN</span>
+  </a>
+  <div class="navlinks" id="links">
+   <a href="#home">خانه</a>
+   <a href="#features">امکانات</a>
+   <a href="#pricing">تعرفه‌ها</a>
+   <a href="#special">IRSPEEDY</a>
+   <a href="#faq">سوالات</a>
+  </div>
+  <a class="nav-action" href="https://t.me/TTehrranvvpnn?direct">ارتباط با ما ↗</a>
+  <button class="menu" id="menu" aria-label="منو">☰</button>
+ </div>
 </nav>
-</div>
+
+<!-- HERO -->
+<header class="hero" id="home">
+ <div class="container hero-grid">
+
+  <div class="hero-text">
+   <div class="tag"><i></i> THE NEXT LEVEL OF CONNECTION</div>
+   <h1>TEHRAN<br><span>VPN.</span></h1>
+   <p class="hero-description">
+    فراتر از یک اتصال معمولی.
+    تجربه‌ای مدرن برای انتخاب سرویس،
+    مشاهده تعرفه‌ها و ثبت سفارش آسان.
+   </p>
+   <div class="actions">
+    <a class="primary" href="#pricing">مشاهده سرویس‌ها ↗</a>
+    <a class="secondary" href="https://t.me/TTehrranvvpnn?direct">ارتباط با پشتیبانی</a>
+   </div>
+   <div class="hero-note">DESIGNED FOR A BETTER DIGITAL EXPERIENCE</div>
+  </div>
+
+  <div class="visual">
+   <div class="orb">
+    <div class="orb-ring"></div>
+   </div>
+   <div class="orb-label">T • PREMIUM DIGITAL</div>
+  </div>
+
+ </div>
 </header>
 
-<main>
-<div class="hero container">
-<div class="orb"></div>
-<div class="tag">NEXT GENERATION CONNECTION</div>
-<h1>Beyond Connection.</h1>
-<p>تجربه‌ای متفاوت از اتصال اینترنت با سرویس‌های متنوع و پلن‌های اختصاصی تهران VPN.</p>
-<a href="#pricing" class="btn">مشاهده تعرفه‌ها</a>
+<!-- TICKER -->
+<div class="ticker">
+ <div class="ticker-inner">
+  <span>TEHRAN VPN</span>
+  <span>✦</span>
+  <span>PREMIUM EXPERIENCE</span>
+  <span>✦</span>
+  <span>MODERN TECHNOLOGY</span>
+  <span>✦</span>
+  <span>SMART CONNECTION</span>
+ </div>
 </div>
 
-<section class="container" id="features">
-<h2 class="heading">چرا تهران VPN؟</h2>
-<p class="sub">تجربه‌ای متفاوت از اتصال</p>
-<div class="features">
-<div class="feature"><div class="emoji">⚡</div><h3>اتصال سریع</h3><p>تجربه اتصال روان برای استفاده روزمره.</p></div>
-<div class="feature"><div class="emoji">🛡️</div><h3>حریم خصوصی</h3><p>توجه به امنیت و حریم خصوصی کاربران.</p></div>
-<div class="feature"><div class="emoji">💎</div><h3>پلن متنوع</h3><p>انتخاب بسته متناسب با نیاز شما.</p></div>
-</div>
+<!-- FEATURES -->
+<section id="features">
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="kicker">THE EXPERIENCE</div>
+   <h2>تجربه‌ای متفاوت</h2>
+   <p>سادگی در طراحی، دقت در انتخاب و تجربه‌ای مدرن.</p>
+  </div>
+
+  <div class="features">
+   <div class="feature reveal">
+    <div class="feature-icon">◈</div>
+    <h3>انتخاب هوشمندانه</h3>
+    <p>بسته‌های مختلف با حجم و مدت اعتبار مشخص برای انتخاب راحت‌تر.</p>
+   </div>
+   <div class="feature reveal">
+    <div class="feature-icon">✧</div>
+    <h3>ظاهر پریمیوم</h3>
+    <p>تجربه سفارش در محیطی ساده، مدرن و منظم.</p>
+   </div>
+   <div class="feature reveal">
+    <div class="feature-icon">⌘</div>
+    <h3>ارتباط مستقیم</h3>
+    <p>امکان ارتباط و پیگیری سفارش از طریق تلگرام.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="container" id="pricing">
-<h2 class="heading">تعرفه اشتراک</h2>
-<p class="sub">بسته‌ات رو انتخاب کن و برای ثبت سفارش وارد دایرکت شو</p>
-<div class="prices">
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="kicker">SELECT YOUR PLAN</div>
+   <h2>پلن مناسب خودت رو انتخاب کن</h2>
+   <p>تعرفه‌های سرویس V2Ray</p>
+  </div>
 
-<div class="price-card">
-<div class="package">STARTER PLAN</div>
-<div class="volume">10 GB</div>
-<div class="duration">یک ماهه</div>
-<div class="price">۱۵۰,۰۰۰ <small>تومان</small></div>
-<button class="order" onclick="orderVPN('۱۰ گیگابایت','یک ماهه','۱۵۰,۰۰۰ تومان')">سفارش این بسته ↗</button>
-</div>
+  <div class="prices">
 
-<div class="price-card">
-<div class="package">STANDARD PLAN</div>
-<div class="volume">20 GB</div>
-<div class="duration">یک ماهه</div>
-<div class="price">۲۰۰,۰۰۰ <small>تومان</small></div>
-<button class="order" onclick="orderVPN('۲۰ گیگابایت','یک ماهه','۲۰۰,۰۰۰ تومان')">سفارش این بسته ↗</button>
-</div>
+   <div class="price reveal">
+    <div class="plan">STARTER / 01</div>
+    <div class="volume">10 <small>GB</small></div>
+    <div class="duration">اعتبار یک ماهه</div>
+    <div class="cost"><strong>۱۵۰,۰۰۰</strong> <small>تومان</small></div>
+    <a class="order" href="https://t.me/TTehrranvvpnn?direct">انتخاب بسته ↗</a>
+   </div>
 
-<div class="price-card popular">
-<div class="popular-label">POPULAR</div>
-<div class="package">PRO PLAN</div>
-<div class="volume">30 GB</div>
-<div class="duration">یک ماهه</div>
-<div class="price">۲۸۰,۰۰۰ <small>تومان</small></div>
-<button class="order" onclick="orderVPN('۳۰ گیگابایت','یک ماهه','۲۸۰,۰۰۰ تومان')">سفارش این بسته ↗</button>
-</div>
+   <div class="price reveal">
+    <div class="plan">STANDARD / 02</div>
+    <div class="volume">20 <small>GB</small></div>
+    <div class="duration">اعتبار یک ماهه</div>
+    <div class="cost"><strong>۲۰۰,۰۰۰</strong> <small>تومان</small></div>
+    <a class="order" href="https://t.me/TTehrranvvpnn?direct">انتخاب بسته ↗</a>
+   </div>
 
-<div class="price-card">
-<div class="package">ADVANCED PLAN</div>
-<div class="volume">50 GB</div>
-<div class="duration">۴۵ روزه</div>
-<div class="price">۳۵۰,۰۰۰ <small>تومان</small></div>
-<button class="order" onclick="orderVPN('۵۰ گیگابایت','۴۵ روزه','۳۵۰,۰۰۰ تومان')">سفارش این بسته ↗</button>
-</div>
+   <div class="price featured reveal">
+    <div class="recommended">POPULAR CHOICE</div>
+    <div class="plan">PRO / 03</div>
+    <div class="volume">30 <small>GB</small></div>
+    <div class="duration">اعتبار یک ماهه</div>
+    <div class="cost"><strong>۲۸۰,۰۰۰</strong> <small>تومان</small></div>
+    <a class="order" href="https://t.me/TTehrranvvpnn?direct">انتخاب بسته ↗</a>
+   </div>
 
-<div class="price-card">
-<div class="package">ULTIMATE PLAN</div>
-<div class="volume">100 GB</div>
-<div class="duration">دو ماهه</div>
-<div class="price">۵۵۰,۰۰۰ <small>تومان</small></div>
-<button class="order" onclick="orderVPN('۱۰۰ گیگابایت','دو ماهه','۵۵۰,۰۰۰ تومان')">سفارش این بسته ↗</button>
-</div>
+   <div class="price reveal">
+    <div class="plan">ADVANCED / 04</div>
+    <div class="volume">50 <small>GB</small></div>
+    <div class="duration">اعتبار ۴۵ روزه</div>
+    <div class="cost"><strong>۳۵۰,۰۰۰</strong> <small>تومان</small></div>
+    <a class="order" href="https://t.me/TTehrranvvpnn?direct">انتخاب بسته ↗</a>
+   </div>
 
-</div>
+   <div class="price reveal">
+    <div class="plan">ULTIMATE / 05</div>
+    <div class="volume">100 <small>GB</small></div>
+    <div class="duration">اعتبار دو ماهه</div>
+    <div class="cost"><strong>۵۵۰,۰۰۰</strong> <small>تومان</small></div>
+    <a class="order" href="https://t.me/TTehrranvvpnn?direct">انتخاب بسته ↗</a>
+   </div>
+
+  </div>
+ </div>
 </section>
 
-<section class="container">
-<div class="irspeedy">
-<h2>IRSPEEDY</h2>
-<p>برای دریافت قیمت به‌روز و اطلاعات بیشتر، از طریق دایرکت با ما در ارتباط باش.</p>
-<a class="btn" href="https://t.me/TTehrranvvpnn?direct">دریافت قیمت ↗</a>
-</div>
+<!-- IRSPEEDY -->
+<section id="special">
+ <div class="container">
+  <div class="special reveal">
+   <div class="special-content">
+    <div class="kicker">EXCLUSIVE SERVICE</div>
+    <h2>IRSPEEDY</h2>
+    <p>
+     برای اطلاع از تعرفه به‌روز و دریافت اطلاعات
+     سرویس IRSPEEDY از طریق تلگرام با ما در ارتباط باشید.
+    </p>
+    <a class="primary" href="https://t.me/TTehrranvvpnn?direct">
+     دریافت قیمت ↗
+    </a>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="container">
-<h2 class="heading">مراحل سفارش</h2>
-<p class="sub">ساده و سریع</p>
-<div class="steps">
-<div class="step"><b>01</b><p>بسته موردنظرت رو انتخاب کن.</p></div>
-<div class="step"><b>02</b><p>وارد دایرکت متصل به کانال شو.</p></div>
-<div class="step"><b>03</b><p>پیام آماده رو ارسال کن.</p></div>
-</div>
+<!-- HOW TO ORDER -->
+<section>
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="kicker">HOW IT WORKS</div>
+   <h2>فرایند ثبت سفارش</h2>
+   <p>سه قدم ساده برای ثبت درخواست</p>
+  </div>
+  <div class="steps">
+   <div class="step reveal">
+    <div class="step-number">01</div>
+    <h3>انتخاب سرویس</h3>
+    <p>بسته موردنظرت رو از لیست تعرفه‌ها انتخاب کن.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-number">02</div>
+    <h3>ارتباط با ما</h3>
+    <p>برای ثبت درخواست وارد تلگرام شو.</p>
+   </div>
+   <div class="step reveal">
+    <div class="step-number">03</div>
+    <h3>دریافت اطلاعات</h3>
+    <p>جزئیات سفارش و راهنمای مربوطه رو دریافت کن.</p>
+   </div>
+  </div>
+ </div>
 </section>
 
-<section class="container">
-<h2 class="heading">سؤالات متداول</h2>
-<p class="sub">پاسخ به سؤالات شما</p>
-<details><summary>چطور سفارش بدم؟</summary><p>روی دکمه سفارش بسته دلخواه بزن و درخواستت رو در تلگرام ارسال کن.</p></details>
-<details><summary>چطور قیمت IRSPEEDY رو بگیرم؟</summary><p>از دکمه دریافت قیمت وارد دایرکت شو.</p></details>
+<!-- FAQ -->
+<section id="faq">
+ <div class="container">
+  <div class="section-top reveal">
+   <div class="kicker">FREQUENT QUESTIONS</div>
+   <h2>سوالات متداول</h2>
+  </div>
+  <div class="faq">
+   <details class="reveal">
+    <summary>چطور سفارش ثبت کنم؟</summary>
+    <p>بسته موردنظر رو انتخاب کن و از طریق تلگرام درخواستت رو ارسال کن.</p>
+   </details>
+   <details class="reveal">
+    <summary>تعرفه IRSPEEDY چطور اعلام می‌شه؟</summary>
+    <p>برای دریافت قیمت روز، از طریق تلگرام پیام بده.</p>
+   </details>
+   <details class="reveal">
+    <summary>چطور راهنمای اتصال بگیرم؟</summary>
+    <p>برای دریافت راهنمای نصب و اطلاعات سازگاری، با پشتیبانی ارتباط بگیر.</p>
+   </details>
+  </div>
+ </div>
 </section>
-</main>
 
-<footer id="contact">
-<div class="logo">TEHRAN <span>VPN</span></div>
-<p>Beyond Connection. Beyond Limits.</p>
-<p>© 2026 TEHRAN VPN</p>
+<!-- FOOTER -->
+<footer>
+ <div class="container footer">
+  <div>
+   <div class="logo">
+    <div class="logo-icon">T</div>
+    TEHRAN <span>VPN</span>
+   </div>
+   <p>BEYOND CONNECTION.<br>© 2026 TEHRAN VPN</p>
+  </div>
+  <div class="footer-links">
+   <a href="#home">بازگشت به بالا ↑</a>
+   <a href="https://t.me/TTehrranvvpnn?direct">Telegram ↗</a>
+  </div>
+ </div>
 </footer>
 
-<a class="float" href="https://t.me/TTehrranvvpnn?direct">✈ ارتباط با ما</a>
+<a class="float" href="https://t.me/TTehrranvvpnn?direct">
+ ✈ سفارش در تلگرام
+</a>
 
 <script>
-const TELEGRAM_DIRECT = "https://t.me/TTehrranvvpnn?direct";
+// MOBILE MENU
+const menu=document.getElementById('menu');
+const links=document.getElementById('links');
 
-function orderVPN(volume,duration,price){
-  const message =
-`سلام، برای خرید سرویس تهران VPN درخواست دارم.
+menu.addEventListener('click',()=>{
+ links.classList.toggle('open');
+ menu.textContent=links.classList.contains('open')?'✕':'☰';
+});
 
-📦 حجم: ${volume}
-⏳ مدت اعتبار: ${duration}
-💰 قیمت: ${price}
+links.querySelectorAll('a').forEach(a=>{
+ a.addEventListener('click',()=>{
+  links.classList.remove('open');
+  menu.textContent='☰';
+ });
+});
 
-لطفاً مراحل ثبت سفارش رو ارسال کنید.`;
+// SCROLL ANIMATION
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add('show');
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
 
-  const url = TELEGRAM_DIRECT + "&text=" + encodeURIComponent(message);
-  window.location.href = url;
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// PARTICLES
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+let particles=[];
+
+function resize(){
+ canvas.width=window.innerWidth;
+ canvas.height=window.innerHeight;
+ particles=Array.from({length:Math.min(65,Math.floor(innerWidth/15))},()=>({
+  x:Math.random()*canvas.width,
+  y:Math.random()*canvas.height,
+  r:Math.random()*1.5+.3,
+  s:Math.random()*.22+.08
+ }));
 }
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ particles.forEach(p=>{
+  p.y-=p.s;
+  if(p.y<0){p.y=canvas.height;p.x=Math.random()*canvas.width}
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle='rgba(180,210,245,.55)';
+  ctx.fill();
+ });
+ requestAnimationFrame(draw);
+}
+resize();
+draw();
+window.addEventListener('resize',resize);
 </script>
 
 </body>
