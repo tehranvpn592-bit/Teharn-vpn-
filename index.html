@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tehran VPN | اینترنت آزاد</title>
+<title>TEHRAN VPN | اتصال بدون مرز</title>
 
 <style>
 * {
@@ -13,145 +13,197 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   font-family: Tahoma, sans-serif;
-  background:
-    linear-gradient(
-      rgba(5, 8, 18, 0.82),
-      rgba(5, 8, 18, 0.96)
-    ),
-    url("https://images.unsplash.com/photo-1519608487953-e999c86e7455");
-  background-size: cover;
-  background-position: center;
-  background-attachment: fixed;
+  background: #080b14;
   color: white;
-}
+  line-height: 1.9;
 }
 
 header {
-  padding: 25px 7%;
+  padding: 18px 7%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #252525;
+  justify-content: space-between;
+  background: #090d18;
+  border-bottom: 1px solid #c49b50;
 }
 
 .logo {
-  color: #d6ae55;
-  font-size: 23px;
+  color: #e8c477;
+  font-size: 22px;
   font-weight: bold;
+  letter-spacing: 1px;
 }
 
-.menu a {
-  color: white;
+nav a {
+  color: #ddd;
   text-decoration: none;
-  margin-right: 15px;
+  margin-right: 14px;
+  font-size: 13px;
 }
 
 .hero {
+  min-height: 500px;
+  padding: 85px 20px;
   text-align: center;
-  padding: 90px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background:
+  linear-gradient(rgba(4,8,18,.55),rgba(4,8,18,.94)),
+  url("https://images.unsplash.com/photo-1519608487953-e999c86e7455");
+
+  background-size: cover;
+  background-position: center;
 }
 
 .hero h1 {
-  font-size: 38px;
-  color: #e5bd68;
-  margin-bottom: 25px;
+  color: #e8c477;
+  font-size: 42px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 25px #d6ae55;
 }
 
 .hero p {
-  color: #aaa;
-  line-height: 2;
-  margin-bottom: 30px;
+  color: #ddd;
+  margin-bottom: 28px;
 }
 
 .btn {
   display: inline-block;
-  background: #d6ae55;
-  color: #111;
-  padding: 14px 30px;
-  border-radius: 10px;
+  padding: 12px 27px;
+  background: linear-gradient(135deg,#f2d58b,#b58a3b);
+  color: #101010;
   text-decoration: none;
+  border-radius: 8px;
   font-weight: bold;
 }
 
 .section {
-  padding: 45px 7%;
+  padding: 55px 7%;
   text-align: center;
 }
 
 .section h2 {
-  color: #e5bd68;
+  color: #e8c477;
   margin-bottom: 30px;
 }
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
 }
 
 .card {
-  background: #171717;
-  border: 1px solid #383027;
+  background: linear-gradient(145deg,#171d2c,#0d111b);
+  border: 1px solid #66502d;
   border-radius: 15px;
-  padding: 28px 15px;
+  padding: 25px 15px;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  border-color: #e8c477;
 }
 
 .card h3 {
-  color: #e5bd68;
-  margin-bottom: 20px;
+  color: #e8c477;
+  margin-bottom: 15px;
 }
 
 .card p {
-  margin: 12px 0;
-  color: #ccc;
+  color: #bbb;
 }
 
 .price {
-  font-size: 21px;
-  color: white;
+  font-size: 20px;
   font-weight: bold;
   margin: 20px 0;
+  color: white;
+}
+
+.card .btn {
+  width: 100%;
+}
+
+.feature {
+  background: #111827;
+  border-top: 1px solid #333;
+  border-bottom: 1px solid #333;
+}
+
+.feature p {
+  color: #bbb;
+  margin-bottom: 20px;
 }
 
 .contact {
-  background: #151515;
-  padding: 45px 20px;
+  padding: 55px 20px;
   text-align: center;
-  line-height: 2.5;
+}
+
+.contact h2 {
+  color: #e8c477;
+  margin-bottom: 15px;
 }
 
 footer {
+  padding: 20px;
   text-align: center;
-  padding: 25px;
-  color: #777;
+  background: #05070c;
+  color: #888;
   font-size: 12px;
+  border-top: 1px solid #292929;
 }
 
+@media(max-width:600px) {
+  header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+  }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <div class="logo">TEHRAN VPN</div>
-  <div class="menu">
+  <div class="logo">✦ TEHRAN VPN</div>
+
+  <nav>
     <a href="#plans">تعرفه‌ها</a>
     <a href="#contact">ارتباط</a>
-  </div>
+  </nav>
 </header>
 
 <section class="hero">
   <h1>TEHRAN VPN</h1>
+
   <p>
-    تجربه‌ای متفاوت از اینترنت<br>
-    سرویس‌های متنوع با پشتیبانی و کیفیت مناسب
+    دنیای ارتباطات، بدون مرز<br>
+    سرویس‌های متنوع با پشتیبانی
   </p>
-  <a href="#plans" class="btn">مشاهده تعرفه‌ها</a>
+
+  <a href="#plans" class="btn">
+    مشاهده تعرفه‌ها
+  </a>
 </section>
 
 <section class="section" id="plans">
+
   <h2>تعرفه سرویس‌های V2Ray</h2>
 
   <div class="plans">
@@ -161,7 +213,7 @@ footer {
       <p>۱۰ گیگابایت</p>
       <p>اعتبار یک ماهه</p>
       <div class="price">۱۵۰ هزار تومان</div>
-      <a href="https://t.me/YourTelegramID" class="btn">سفارش</a>
+      <a href="https://t.me/TTehrranvvpnn?direct" class="btn">سفارش</a>
     </div>
 
     <div class="card">
@@ -169,7 +221,7 @@ footer {
       <p>۲۰ گیگابایت</p>
       <p>اعتبار یک ماهه</p>
       <div class="price">۲۰۰ هزار تومان</div>
-      <a href="https://t.me/YourTelegramID" class="btn">سفارش</a>
+      <a href="https://t.me/TTehrranvvpnn?direct" class="btn">سفارش</a>
     </div>
 
     <div class="card">
@@ -177,7 +229,7 @@ footer {
       <p>۳۰ گیگابایت</p>
       <p>اعتبار یک ماهه</p>
       <div class="price">۲۸۰ هزار تومان</div>
-      <a href="https://t.me/YourTelegramID" class="btn">سفارش</a>
+      <a href="https://t.me/TTehrranvvpnn?direct" class="btn">سفارش</a>
     </div>
 
     <div class="card">
@@ -185,41 +237,56 @@ footer {
       <p>۵۰ گیگابایت</p>
       <p>اعتبار ۴۵ روزه</p>
       <div class="price">۳۵۰ هزار تومان</div>
-      <a href="https://t.me/YourTelegramID" class="btn">سفارش</a>
+      <a href="https://t.me/TTehrranvvpnn?direct" class="btn">سفارش</a>
     </div>
 
     <div class="card">
-      <h3>پلن نامحدودتر</h3>
+      <h3>پلن VIP</h3>
       <p>۱۰۰ گیگابایت</p>
       <p>اعتبار دو ماهه</p>
       <div class="price">۵۵۰ هزار تومان</div>
-      <a href="https://t.me/YourTelegramID" class="btn">سفارش</a>
+      <a href="https://t.me/TTehrranvvpnn?direct" class="btn">سفارش</a>
     </div>
 
   </div>
 </section>
 
-<section class="section">
+<section class="section feature">
+
   <h2>IRSPEEDY</h2>
-  <p style="color:#aaa;margin-bottom:25px">
-    برای دریافت قیمت به‌روز سرویس IRSPEEDY با ما در ارتباط باشید.
+
+  <p>
+    برای دریافت قیمت به‌روز سرویس‌های IRSPEEDY پیام دهید.
   </p>
-  <a href="https://t.me/YourTelegramID" class="btn">
+
+  <a href="https://t.me/TTehrranvvpnn?direct" class="btn">
     دریافت قیمت
   </a>
+
 </section>
 
 <section class="contact" id="contact">
-  <h2 style="color:#e5bd68">ارتباط با ما</h2>
-  <p>پشتیبانی و ثبت سفارش از طریق تلگرام</p>
-  <a href="https://t.me/YourTelegramID" class="btn">
+
+  <h2>پشتیبانی TEHRAN VPN</h2>
+
+  <p>
+    برای ثبت سفارش و ارتباط با ما وارد تلگرام شوید.
+  </p>
+
+  <br>
+
+  <a href="https://t.me/TTehrranvvpnn?direct" class="btn">
     ورود به تلگرام
   </a>
+
 </section>
 
 <footer>
-  © 2026 Tehran VPN - All Rights Reserved
+  TEHRAN VPN © 2026
+  <br>
+  اتصال بدون مرز
 </footer>
 
 </body>
 </html>
+
